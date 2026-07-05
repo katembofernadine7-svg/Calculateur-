@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Calculateur</title>
+    <style>
+        body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f0f0f0;
+}
+
+.calculator {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+}
+
+#screen {
+    width: 100%;
+    padding: 15px;
+    font-size: 28px;
+    text-align: right;
+    border: 2px solid #8B5CF6;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 20px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    background: #f3f3f3;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #8B5CF6;
+    color: white;
+}
+
+.equal {
+    background: #8B5CF6;
+    color: white;
+    grid-row: span 2;
+}
+    </style>
+</head>
+<body>
+    
+    <!-- LA CALCULATRICE VA ICI -->
+    
+    <script>
+        let screen = document.getElementById('screen');
+let buttons = document.querySelectorAll('button');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        if(button.innerText == '=') {
+            screen.value = eval(screen.value);
+        }
+        else if(button.innerText == 'C') {
+            screen.value = '';
+        }
+        else {
+            screen.value += button.innerText;
+        }
+    });
+});
+    </script>
+    <script>
+let screen = document.getElementById('screen');
+let buttons = document.querySelectorAll('button');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        if(button.innerText == '=') {
+            screen.value = eval(screen.value);
+        }
+        else if(button.innerText == 'C') {
+            screen.value = '';
+        }
+        else {
+            screen.value += button.innerText;
+        }
+    });
+});
+</script>
+<div class="calculator">
+    <input type="text" id="screen" readonly placeholder="0">
+    
+    <div class="buttons">
+        <button class="clear">C</button>
+        <button class="operator">/</button>
+        <button class="operator">*</button>
+        <button class="operator">-</button>
+        
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">+</button>
+        
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="equal">=</button>
+        
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>0</button>
+</div>
+
+</body>
+</html>
